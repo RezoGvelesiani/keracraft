@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://rezogvelesiani.github.io/keracraft/sitemap.xml

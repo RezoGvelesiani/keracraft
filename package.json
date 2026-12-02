@@ -1,0 +1,12 @@
+{
+  "name": "keracraft",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "KeraCraft — ხელნაკეთი ნაქსოვი სანათების საიტი",
+  "homepage": "https://rezogvelesiani.github.io/keracraft/",
+  "scripts": {
+    "build": "node build.mjs",
+    "deploy": "node build.mjs && git add -A && git commit -m \"Update site\" && git push origin main"
+  }
+}
