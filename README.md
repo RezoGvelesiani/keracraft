@@ -4,6 +4,9 @@
 
 **საიტი:** https://rezogvelesiani.github.io/keracraft/
 
+რეპოზიტორია public-ია; GitHub Pages ემსახურება ბრენჩს, საქაღალდე `/ (root)`.
+თუ საიტი არ განახლდა, შეამოწმე: Settings → Pages → Source.
+
 ## რა სად იცვლება
 
 | რა | ფაილი |
