@@ -4,7 +4,7 @@ import { values, steps, palette, guide, faq, gallery } from '../data/content.mjs
 import { layout, productCard, esc, icons, img, up, collName, sizesOf, priceText, minPrice } from './ui.mjs';
 
 const featured = products.filter((p) => p.featured);
-const head = (eyebrow, title, text) => `<div class="sec-head">${eyebrow ? `<span class="eyebrow">${esc(eyebrow)}</span>` : ''}<h2>${esc(title)}</h2>${text ? `<p>${esc(text)}</p>` : ''}</div>`;
+const head = (_eyebrow, title, text) => `<div class="sec-head"><h2>${esc(title)}</h2>${text ? `<p>${esc(text)}</p>` : ''}</div>`;
 const igBtn = (label = 'მოგვწერე ინსტაგრამზე', msg = '', cls = '') =>
   `<a class="btn btn--ig ${cls}" href="${site.instagramDm}" target="_blank" rel="noopener" data-ig-msg data-msg="${esc(msg)}">${icons.ig}${esc(label)}</a>`;
 const waBtn = (msg = '') => (site.whatsapp ? `<a class="btn btn--wa" href="https://wa.me/${site.whatsapp}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">${icons.wa}WhatsApp</a>` : '');
@@ -23,102 +23,104 @@ const ctaBlock = (title, text) => `<section class="section--tight" style="paddin
 </div></div></section>`;
 
 /* ═════════════════════════ მთავარი ═════════════════════════ */
+const drops = { dome: 30, lace: 120, sphere: 64, balloon: 160 };
 export function home() {
+  const sphere = products.filter((p) => p.collection === 'sphere');
+  const minP = Math.min(...site.sizes.map((s) => s.price));
   const body = `
 <section class="hero">
-  <div class="wrap hero-grid">
-    <div>
-      <span class="eyebrow">ხელნაკეთი · საქართველო</span>
-      <h1>სინათლე, რომელიც <em>ხელით</em> იქსოვება</h1>
-      <p class="lead">ნაქსოვი სანათები, რომლებიც ოთახს სითბოს აძლევს და კედელზე ჩრდილის ნახატს ქმნის. აირჩიე კატალოგიდან ან შეუკვეთე შენს ფერში.</p>
-      <div class="hero-actions">
-        <a class="btn btn--primary" href="shop.html">სანათების ნახვა</a>
-        <a class="btn btn--ghost" href="custom.html">შენი ფერით</a>
-      </div>
-      <div class="hero-meta">
-        <span><b>${products.length}</b>მოდელი</span>
-        <span><b>${collections.length}</b>კოლექცია</span>
-        <span><b>${Math.min(...site.sizes.map((s) => s.price))} ₾</b>დან</span>
-      </div>
+  <div class="hero-copy">
+    <h1>სინათლე, რომელიც ხელით იქსოვება</h1>
+    <p class="lead">ნაქსოვი სანათები, რომლებიც ოთახს რბილ, თბილ შუქს აძლევს და კედელზე ჩრდილის ნახატს ხატავს. აირჩიე მზა მოდელი ან შეუკვეთე შენს ფერში.</p>
+    <div class="hero-actions">
+      <a class="btn btn--primary" href="shop.html">სანათების ნახვა</a>
+      <a class="btn btn--ghost" href="custom.html">შეუკვეთე შენი ფერით</a>
     </div>
-    <div class="hero-media">
-      ${img('terracotta', 'ტერაკოტისფერი ნაქსოვი სანათი, ჩართული, თბილი ნარინჯისფერი შუქით', 0, '', true)}
-      <div class="hero-chip"><b>${site.sizes.map((s) => s.price).join(' / ')} ₾</b><span>სტანდარტული / დიდი<br>ნებისმიერ ფერში</span></div>
+    <p class="hero-price"><b>${site.sizes.map((s) => s.price).join(' / ')} ₾</b>სტანდარტული და დიდი ზომა, ნებისმიერ ფერში.</p>
+  </div>
+  <div class="hero-photo">${img('sphere-basalt', 'მუქი ნაქსოვი სფერო ჩართული ნათურით; კედელზე მისი დიდი ოვალური ჩრდილი', 0, '', true)}</div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    ${head('', 'ოთხი ფორმა', 'ყველა სანათი ერთნაირი ხელით იქსოვება — განსხვავდება ფორმა და ის, თუ როგორ ეცემა შუქი.')}
+    <div class="pendants">
+      ${collections.map((c) => `<a class="pendant" href="shop.html#${c.id}" style="--drop:${drops[c.id] || 60}px">
+        <span class="cord"></span><span class="cap"></span>
+        <img src="assets/img/lamps/${c.cover}@sm.webp" alt="${esc(c.name)} — კოლექცია" loading="lazy" width="480" height="640">
+        <h3>${esc(c.name)}${c.id === 'sphere' ? '<span class="new">ახალი</span>' : ''}</h3>
+        <p>${esc(c.short)}</p></a>`).join('')}
+    </div>
+  </div>
+</section>
+
+<section class="section bg-paper">
+  <div class="wrap feature">
+    <div class="feature-main">${img('sphere-lagoon', 'ზღვისფერ-მდოგვისფერი ზოლიანი სფერო, ჩართული; ქვემოთ კედელზე დიდი თბილი ჩრდილი', 0)}</div>
+    <div class="feature-side">
+      <h2>ახალი: სფერო</h2>
+      <p class="lead">თითქმის სრული ბურთი, ღია ქვედა ნაწილით. შუქი ქვემოთაც მიდის და გვერდებზეც — ამიტომ კედელზე ჩნდება დიდი, რბილი ოვალი.</p>
+      <div class="feature-thumbs">
+        ${sphere.map((p) => `<a href="p/${p.slug}.html"><img src="assets/img/lamps/${p.img}@sm.webp" alt="${esc(p.name)}" loading="lazy" width="480" height="640">${esc(p.name)}</a>`).join('')}
+      </div>
+      <a class="btn btn--dark" href="shop.html#sphere">ნახე სფეროები — ${minP} ₾-დან</a>
     </div>
   </div>
 </section>
 
 <section class="section">
   <div class="wrap">
-    ${head('კოლექციები', 'სამი ხასიათი, ერთი ხელწერა')}
-    <div class="grid grid-3">
-      ${collections.map((c) => `<a class="coll" href="shop.html#${c.id}">
-        <img src="assets/img/lamps/${c.cover}.webp" alt="${esc(c.name)} — კოლექცია" loading="lazy" width="900" height="1200">
-        <div class="coll-body"><h3>${esc(c.name)}</h3><p>${esc(c.short)}</p><span class="arrow">ნახვა →</span></div></a>`).join('')}
-    </div>
+    ${head('', 'ყველაზე მოთხოვნადი')}
+    <div class="grid grid-4">${featured.filter((p) => p.collection !== 'sphere').slice(0, 8).map((p) => productCard(p)).join('')}</div>
+    <p style="margin-top:3rem"><a class="btn btn--ghost" href="shop.html">ყველა ${products.length} სანათი</a></p>
   </div>
 </section>
 
-<section class="section bg-white">
-  <div class="wrap">
-    ${head('ფავორიტები', 'ყველაზე მოთხოვნადი სანათები')}
-    <div class="grid grid-4">${featured.slice(0, 8).map((p) => productCard(p)).join('')}</div>
-    <p class="center" style="margin-top:2.4rem"><a class="btn btn--dark" href="shop.html">ყველა ${products.length} სანათი</a></p>
-  </div>
-</section>
-
-<section class="section">
+<section class="section bg-linen">
   <div class="wrap split">
-    ${img('beige', 'ლინენისფერი ნაქსოვი სანათი ზებრის ნახატიან სავარძელთან და პალმასთან; კედელზე ჩრდილის ნახატი', 0)}
+    ${img('beige', 'ლინენისფერი ნაქსოვი სანათი ზებრის ნახატიან სავარძელთან და პალმასთან; კედელზე ბადისებრი ჩრდილი', 0)}
     <div>
-      <span class="eyebrow">შუქი და ჩრდილი</span>
       <h2>სანათი, რომელიც კედელს ხატავს</h2>
-      <p class="lead">ნაქსოვის ყოველი უჯრედი პატარა ფანჯარაა. ჩართვისას შუქი მათში გადის და ოთახს რბილ, ცოცხალ ნახატს აძლევს.</p>
-      <ul class="checks">
-        <li><b>გუმბათი</b> — რბილი, თბილი შუქი ქვემოთ, მაგიდისა და კუნძულისთვის.</li>
-        <li><b>მაქმანი</b> — ღია ქსოვა, მეტი შუქი და მკაფიო ჩრდილი კედელზე.</li>
-        <li><b>საჰაერო ბურთი</b> — ზღაპრული დეკორი ბავშვის ოთახისთვის.</li>
+      <p class="lead">ნაქსოვის ყოველი უჯრედი პატარა ფანჯარაა. ჩართვისას შუქი მათში გადის — და რაც უფრო ღიაა ქსოვა, მით უფრო მკაფიოა ნახატი.</p>
+      <ul class="forms">
+        <li><b>გუმბათი</b><span>მკვრივი ქსოვა, რბილი შუქი ქვემოთ — მაგიდისა და კუნძულისთვის.</span></li>
+        <li><b>მაქმანი</b><span>ღია ქსოვა, მეტი შუქი ოთახში და მკაფიო ჩრდილი კედელზე.</span></li>
+        <li><b>სფერო</b><span>შუქი ყველა მიმართულებით და დიდი ოვალი კედელზე.</span></li>
+        <li><b>საჰაერო ბურთი</b><span>ზღაპრული სანათი ბავშვის ოთახისთვის.</span></li>
       </ul>
       <a class="btn btn--dark" href="guide.html">როგორ შევარჩიო სანათი</a>
     </div>
   </div>
 </section>
 
-<section class="section bg-night">
+<section class="section bg-dusk">
   <div class="wrap">
-    ${head('როგორ შევუკვეთო', 'ხუთი ნაბიჯი შენს სანათამდე')}
-    <div class="grid grid-5">${steps.map((s) => `<div class="step"><b>${s.n}</b><h3>${esc(s.title)}</h3><p>${esc(s.text)}</p></div>`).join('')}</div>
+    ${head('', 'როგორ შევუკვეთო')}
+    <div class="steps">${steps.map((s) => `<div class="step"><b>${s.n}</b><h3>${esc(s.title)}</h3><p>${esc(s.text)}</p></div>`).join('')}</div>
   </div>
 </section>
 
 <section class="section">
   <div class="wrap">
-    ${head('რატომ KeraCraft', 'რაც ჩვენს სანათებს განასხვავებს')}
-    <div class="grid grid-4">${values.map((v) => `<div class="value"><div class="ic">${icons[v.icon]}</div><h3>${esc(v.title)}</h3><p>${esc(v.text)}</p></div>`).join('')}</div>
+    ${head('', 'ნებისმიერი მოდელი — შენს ფერში', 'ესაა ძაფები, რომლებიც ყოველთვის გვაქვს. შეგვიძლია მათი შერწყმაც და შენი ინტერიერის ფერის მორგებაც.')}
+    <div class="swatches">${palette.map((c) => `<div class="swatch"><i${c.hex === 'multi' ? ' class="multi"' : ` style="--c:${c.hex}"`}></i>${esc(c.name)}</div>`).join('')}</div>
+    <p style="margin-top:2.6rem"><a class="btn btn--primary" href="custom.html">შეუკვეთე შენი ფერით</a></p>
   </div>
 </section>
 
-<section class="section bg-linen">
+<section class="section bg-paper">
   <div class="wrap">
-    ${head('ფერები', 'ნებისმიერი მოდელი — შენს ფერში', 'ესაა ჩვენი ძირითადი ფერები. შეგვიძლია მათი კომბინაციაც და შენი ინტერიერის ფერის შერჩევაც.')}
-    <div class="swatches">${palette.map((c) => `<div class="swatch"><i${c.hex === 'multi' ? ' class="multi"' : ` style="background:${c.hex}"`}></i>${esc(c.name)}</div>`).join('')}</div>
-    <p class="center" style="margin-top:2.2rem"><a class="btn btn--primary" href="custom.html">შეუკვეთე შენი ფერით</a></p>
-  </div>
-</section>
-
-<section class="section">
-  <div class="wrap">
-    ${head('ინტერიერში', 'სანათები ცოცხალ სივრცეებში')}
-    <div class="grid grid-4">
-      ${['collection', 'burgundy', 'mustard', 'balloon-color'].map((n) => `<a href="gallery.html" style="border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);display:block">${img(n, (gallery.find((g) => g.img === n) || {}).caption || '', 0)}</a>`).join('')}
+    ${head('', 'სანათები ნამდვილ სივრცეებში')}
+    <div class="strip">
+      ${['sphere-basalt-3', 'burgundy', 'mustard', 'balloon-color'].map((n) => `<a href="gallery.html">${img(n, (gallery.find((g) => g.img === n) || {}).caption || '', 0)}</a>`).join('')}
     </div>
-    <p class="center" style="margin-top:2rem"><a class="btn btn--ghost" href="gallery.html">გალერეა</a> <a class="btn btn--ig" href="${site.instagram}" target="_blank" rel="noopener">${icons.ig}${esc(site.instagramHandle)}</a></p>
+    <p style="margin-top:2rem"><a class="btn btn--ghost" href="gallery.html">მთელი გალერეა</a> <a class="btn btn--ig" href="${site.instagram}" target="_blank" rel="noopener">${icons.ig}${esc(site.instagramHandle)}</a></p>
   </div>
 </section>
 
-${ctaBlock('გინდა სანათი შენი ინტერიერისთვის?', 'გამოგვიგზავნე ოთახის ფოტო — შევარჩევთ მოდელს, ზომასა და ფერს. კონსულტაცია უფასოა.')}`;
+${ctaBlock('გინდა სანათი შენი ოთახისთვის?', 'გამოგვიგზავნე ოთახის ფოტო — შევარჩევთ მოდელს, ზომასა და ფერს. კონსულტაცია უფასოა.')}`;
   return layout({
-    title: `${site.brand} — ${site.tagline} | ნაქსოვი აბაჟური 80 ₾-დან`,
+    title: `${site.brand} — ${site.tagline} | ნაქსოვი აბაჟური ${minP} ₾-დან`,
     description: site.description, body, active: 'index.html',
     jsonld: [orgLd, { '@context': 'https://schema.org', '@type': 'WebSite', name: site.brand, url: site.url }],
   });
@@ -127,11 +129,10 @@ ${ctaBlock('გინდა სანათი შენი ინტერი�
 /* ═════════════════════════ კატალოგი ═════════════════════════ */
 export function shop() {
   const body = `
-<section class="section--tight" style="padding-top:2.8rem">
-  <div class="wrap center">
-    <span class="eyebrow">კატალოგი</span>
+<section class="page-head">
+  <div class="wrap">
     <h1>სანათები</h1>
-    <p class="lead narrow">${products.length} მოდელი სამ კოლექციაში. ყველა ორ ზომაშია — ${site.sizes.map((s) => `${s.label.toLowerCase()} ${s.price} ₾`).join(', ')} — და ნებისმიერი შეიძლება შენს ფერში.</p>
+    <p class="lead">${products.length} მოდელი ${collections.length} კოლექციაში. ყველა ორ ზომაშია — ${site.sizes.map((s) => `${s.label.toLowerCase()} ${s.price} ₾`).join(', ')} — და ნებისმიერი შეიძლება შენს ფერში.</p>
   </div>
 </section>
 <section class="section" style="padding-top:1rem">
@@ -171,7 +172,7 @@ export function product(p) {
     ${pics.length > 1 ? `<div class="thumbs">${pics.map((n, i) => `<button type="button" class="${i ? '' : 'on'}" data-webp="../assets/img/lamps/${n}.webp" data-jpg="../assets/img/lamps/${n}.jpg" aria-label="ფოტო ${i + 1}"><img src="../assets/img/lamps/${n}@sm.webp" alt=""></button>`).join('')}</div>` : ''}
   </div>
   <div>
-    <span class="eyebrow">${esc(coll.name)} · ${esc(coll.short)}</span>
+    <p class="pdp-coll">კოლექცია: <a href="../shop.html#${p.collection}">${esc(coll.name)}</a></p>
     <h1>${esc(p.name)}</h1>
     <p class="tag">${esc(p.tagline)}</p>
     <div class="pdp-price" id="pdp-price">${sizes[0].price} ${site.currency}</div>
@@ -223,11 +224,10 @@ ${related.length ? `<section class="section bg-white"><div class="wrap">${head('
 /* ═════════════════════ ინდივიდუალური შეკვეთა ═════════════════════ */
 export function custom() {
   const body = `
-<section class="section--tight" style="padding-top:2.8rem">
-  <div class="wrap center">
-    <span class="eyebrow">ინდივიდუალური შეკვეთა</span>
+<section class="page-head">
+  <div class="wrap">
     <h1>შენი ფერით</h1>
-    <p class="lead narrow">აირჩიე მოდელი, ზომა და ფერები — დანარჩენს ჩვენ მოვქსოვთ. ფასი იგივეა: ${site.sizes.map((s) => `${s.label.toLowerCase()} ${s.price} ₾`).join(', ')}.</p>
+    <p class="lead">აირჩიე მოდელი, ზომა და ფერები — დანარჩენს ჩვენ მოვქსოვთ. ფასი იგივეა: ${site.sizes.map((s) => `${s.label.toLowerCase()} ${s.price} ₾`).join(', ')}.</p>
   </div>
 </section>
 <section class="section" style="padding-top:1rem">
@@ -241,7 +241,7 @@ export function custom() {
       </div>
       <div class="opt-label">ფერები <span class="muted" style="font-weight:400">(აირჩიე ერთი ან რამდენიმე)</span></div>
       <div class="swatches" style="grid-template-columns:repeat(auto-fill,minmax(84px,1fr));margin-bottom:1.2rem">
-        ${palette.map((c) => `<button type="button" class="swatch swatch-pick" aria-pressed="false" data-name="${esc(c.name)}"><i${c.hex === 'multi' ? ' class="multi"' : ` style="background:${c.hex}"`}></i>${esc(c.name)}</button>`).join('')}
+        ${palette.map((c) => `<button type="button" class="swatch swatch-pick" aria-pressed="false" data-name="${esc(c.name)}"><i${c.hex === 'multi' ? ' class="multi"' : ` style="--c:${c.hex}"`}></i>${esc(c.name)}</button>`).join('')}
       </div>
       <div class="field"><label for="c-name">სახელი</label><input id="c-name" name="name" autocomplete="name"></div>
       <div class="field"><label for="c-city">ქალაქი</label><input id="c-city" name="city"></div>
@@ -268,9 +268,9 @@ export function custom() {
 /* ═════════════════════════ გალერეა ═════════════════════════ */
 export function galleryPage() {
   const body = `
-<section class="section--tight" style="padding-top:2.8rem"><div class="wrap center">
-  <span class="eyebrow">გალერეა</span><h1>ინტერიერში</h1>
-  <p class="lead narrow">როგორ გამოიყურება სანათები ნამდვილ სივრცეებში — სახლში, კაფეში და ბავშვის ოთახში.</p>
+<section class="page-head"><div class="wrap">
+  <h1>ინტერიერში</h1>
+  <p class="lead">როგორ გამოიყურება სანათები ნამდვილ სივრცეებში — სახლში, კაფეში და ბავშვის ოთახში.</p>
 </div></section>
 <section class="section" style="padding-top:1rem"><div class="wrap">
   <div class="masonry">${gallery.map((g) => `<figure>${img(g.img, g.caption, 0)}<figcaption>${esc(g.caption)}</figcaption></figure>`).join('')}</div>
@@ -282,9 +282,9 @@ ${ctaBlock('მეტი ფოტო და ვიდეო — ინსტა
 /* ═════════════════════════ გზამკვლევი ═════════════════════════ */
 export function guidePage() {
   const body = `
-<section class="section--tight" style="padding-top:2.8rem"><div class="wrap center">
-  <span class="eyebrow">გზამკვლევი</span><h1>როგორ შევარჩიო სანათი</h1>
-  <p class="lead narrow">მოდელი, ზომა, სიმაღლე და ნათურა — ოთხი კითხვა, რომელიც ყველაზე ხშირად გვესმის.</p>
+<section class="page-head"><div class="wrap">
+  <h1>როგორ შევარჩიო სანათი</h1>
+  <p class="lead">მოდელი, ზომა, სიმაღლე და ნათურა — ოთხი კითხვა, რომელიც ყველაზე ხშირად გვესმის.</p>
 </div></section>
 <section class="section" style="padding-top:1rem"><div class="wrap grid grid-2">
   ${guide.map((g) => `<div class="panel"><h3>${esc(g.title)}</h3><ul>${g.points.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>`).join('')}
@@ -298,15 +298,14 @@ ${ctaBlock('ზუსტი რჩევა გინდა?', 'მოგვწ�
 /* ═════════════════════════ ჩვენ შესახებ ═════════════════════════ */
 export function about() {
   const body = `
-<section class="hero"><div class="wrap hero-grid">
-  <div>
-    <span class="eyebrow">ჩვენ შესახებ</span>
-    <h1>ერთი ძაფი, ერთი კაუჭი, <em>ბევრი სინათლე</em></h1>
+<section class="hero">
+  <div class="hero-copy">
+    <h1>ერთი ძაფი, ერთი კაუჭი, ბევრი სინათლე</h1>
     <p class="lead">KeraCraft არის პატარა ქართული სახელოსნო, სადაც სანათები ხელით, რიგ-რიგ იქსოვება. გვჯერა, რომ შუქი ინტერიერის ყველაზე მნიშვნელოვანი დეტალია — და რომ ის შეიძლება იყოს თბილი, ცოცხალი და უნიკალური.</p>
     <div class="hero-actions"><a class="btn btn--primary" href="shop.html">სანათები</a>${igBtn('ინსტაგრამი', '', 'btn--sm')}</div>
   </div>
-  <div class="hero-media">${img('collection', 'სხვადასხვა ფერის ნაქსოვი გუმბათები: კარამელი, ბორდო, ლინენი, ღამე და შოკოლადი', 0)}</div>
-</div></section>
+  <div class="hero-photo">${img('sphere-basalt-3', 'ჩართული მუქი სფერო და ფერადი მაქმანის სანათები კედელთან', 0, '', true)}</div>
+</section>
 <section class="section"><div class="wrap narrow">
   <h2>როგორ ვმუშაობთ</h2>
   <p>ყოველი სანათი ხელით იქსოვება — არა ჩარხზე და არა ქარხანაში. ამიტომ თითოეულს აქვს თავისი პატარა თავისებურება, და ორი ზუსტად ერთნაირი არ არსებობს.</p>
@@ -317,7 +316,7 @@ export function about() {
   <h3>ბიზნესებისთვის</h3>
   <p>ვამზადებთ სანათებს კაფეებისთვის, სასტუმროებისთვის და სახლის სტუმრებისთვის — ერთ სტილში, საჭირო რაოდენობით.</p>
 </div></section>
-<section class="section bg-white"><div class="wrap">${head('', 'რაც ჩვენთვის მნიშვნელოვანია')}<div class="grid grid-4">${values.map((v) => `<div class="value"><div class="ic">${icons[v.icon]}</div><h3>${esc(v.title)}</h3><p>${esc(v.text)}</p></div>`).join('')}</div></div></section>
+<section class="section bg-white"><div class="wrap">${head('', 'რაც ჩვენთვის მნიშვნელოვანია')}<div class="grid grid-4">${values.map((v) => `<div class="value"><h3>${esc(v.title)}</h3><p>${esc(v.text)}</p></div>`).join('')}</div></div></section>
 ${ctaBlock('გავიცნოთ ერთმანეთი', 'ინსტაგრამზე ვაჩვენებთ, როგორ იქსოვება ყოველი სანათი.')}`;
   return layout({ title: `ჩვენ შესახებ — ${site.brand}`, description: 'KeraCraft — პატარა ქართული სახელოსნო, სადაც სანათები ხელით იქსოვება.', body, active: 'about.html', jsonld: [orgLd] });
 }
@@ -325,7 +324,7 @@ ${ctaBlock('გავიცნოთ ერთმანეთი', 'ინსტ
 /* ═════════════════════════ FAQ ═════════════════════════ */
 export function faqPage() {
   const body = `
-<section class="section--tight" style="padding-top:2.8rem"><div class="wrap center"><span class="eyebrow">დახმარება</span><h1>ხშირი კითხვები</h1></div></section>
+<section class="page-head"><div class="wrap narrow"><h1>ხშირი კითხვები</h1></div></section>
 <section class="section" style="padding-top:1rem"><div class="wrap narrow">
   ${faq.map((f) => `<details class="acc"><summary>${esc(f.q)}</summary><div class="acc-body">${esc(f.a)}</div></details>`).join('')}
 </div></section>
@@ -339,7 +338,7 @@ ${ctaBlock('პასუხი ვერ იპოვე?', 'მოგვწე�
 /* ═════════════════════════ კალათა ═════════════════════════ */
 export function cart() {
   const body = `
-<section class="section--tight" style="padding-top:2.8rem"><div class="wrap"><span class="eyebrow">შეკვეთა</span><h1>კალათა</h1></div></section>
+<section class="page-head"><div class="wrap"><h1>კალათა</h1></div></section>
 <section class="section" style="padding-top:.5rem"><div class="wrap cart-layout">
   <div>
     <div id="cart-root"></div>
@@ -365,7 +364,7 @@ export function cart() {
 /* ═════════════════════════ პირობები ═════════════════════════ */
 export function terms() {
   const body = `
-<section class="section--tight" style="padding-top:2.8rem"><div class="wrap center"><span class="eyebrow">ინფორმაცია</span><h1>მიწოდება და პირობები</h1></div></section>
+<section class="page-head"><div class="wrap narrow"><h1>მიწოდება და პირობები</h1></div></section>
 <section class="section" style="padding-top:1rem"><div class="wrap narrow">
   <h2>ფასი</h2><p>${site.sizes.map((s) => `${s.label} — ${s.price} ${site.currency}`).join('; ')}. ფასი ეხება ნაქსოვ აბაჟურს; ელექტრო ნაწილს შეკვეთისას დაგიზუსტებთ.</p>
   <h2>დამზადება</h2><p>${esc(site.leadTime.ready)}. ${esc(site.leadTime.custom)}.</p>
