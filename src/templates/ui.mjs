@@ -50,15 +50,22 @@ export function productCard(p, d = 0) {
   const u = up(d);
   const s0 = sizesOf(p)[0];
   const add = esc(JSON.stringify({ slug: p.slug, name: p.name, img: p.img, size: s0.id, sizeLabel: s0.label, price: s0.price }));
-  const isNew = (p.badges || []).includes('ახალი');
-  return `<article class="lamp" data-card data-coll="${p.collection}" data-color="${p.color}">
-  <a class="lamp-img" href="${u}p/${p.slug}.html" aria-label="${esc(p.name)}">
+  const badges = (p.badges || []).map((b, i) => `<span class="badge${i === 0 && /ბესტსელერი|ახალი/.test(b) ? ' badge--hot' : ''}">${esc(b)}</span>`).join('');
+  return `<article class="card" data-card data-coll="${p.collection}" data-color="${p.color}">
+  <a class="card-media" href="${u}p/${p.slug}.html" aria-label="${esc(p.name)}">
     ${img(p.img, `${p.name} — ${collName(p.collection)}, ხელნაკეთი ნაქსოვი სანათი`, d)}
-    ${isNew ? '<span class="tag-new">ახალი</span>' : ''}
+    ${badges ? `<div class="badges">${badges}</div>` : ''}
   </a>
-  <div class="lamp-row"><h3><a href="${u}p/${p.slug}.html">${esc(p.name)}</a></h3><span class="lamp-price">${priceText(p)}</span></div>
-  <p class="lamp-sub">${esc(collName(p.collection))}: ${esc(p.tagline)}</p>
-  <button class="lamp-add" data-add="${add}">კალათაში დამატება</button>
+  <div class="card-body">
+    <div class="card-coll">${esc(collName(p.collection))}</div>
+    <h3><a href="${u}p/${p.slug}.html">${esc(p.name)}</a></h3>
+    <p class="sub">${esc(p.tagline)}</p>
+    <div class="price">${priceText(p)}</div>
+    <div class="card-actions">
+      <button class="btn btn--primary btn--sm" data-add="${add}">კალათაში</button>
+      <a class="btn btn--ghost btn--sm" href="${u}p/${p.slug}.html">ნახვა</a>
+    </div>
+  </div>
 </article>`;
 }
 
@@ -72,7 +79,7 @@ export function layout({ title, description, body, active = '', depth = 0, jsonl
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#3E3832">
+<meta name="theme-color" content="#1E1714">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
 <link rel="canonical" href="${canonical}">
@@ -88,12 +95,12 @@ export function layout({ title, description, body, active = '', depth = 0, jsonl
 <link rel="apple-touch-icon" href="${u}assets/img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@400;600;700&family=Noto+Serif+Georgian:wdth,wght@75..100,300..500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Noto+Sans+Georgian:wght@400;500;600;700&family=Noto+Serif+Georgian:wght@600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="${u}assets/css/style.css">
 ${jsonld.map((j) => `<script type="application/ld+json">${JSON.stringify(j)}</script>`).join('\n')}
 </head>
 <body>
-<div class="topbar">ახალი კოლექცია „სფერო“ უკვე საიტზეა. <a href="${u}shop.html#sphere">ნახე სამი ახალი სანათი</a></div>
+<div class="topbar">ყოველი სანათი ხელით იქსოვება · ნებისმიერ ფერში · <a href="${site.instagramDm}" target="_blank" rel="noopener">მოგვწერე ინსტაგრამზე</a></div>
 <header class="site">
   <div class="wrap navbar">
     <a class="logo" href="${u}index.html">${logoMark()}<span><b>${esc(site.brand)}</b><small>${esc(site.tagline)}</small></span></a>
