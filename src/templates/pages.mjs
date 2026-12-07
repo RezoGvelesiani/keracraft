@@ -1,4 +1,4 @@
-import { site } from '../data/site.mjs';
+import { site, collNames, priceFrom, priceList } from '../data/site.mjs';
 import { products, collections, colorFamilies } from '../data/products.mjs';
 import { values, steps, palette, guide, faq, gallery } from '../data/content.mjs';
 import { layout, productCard, esc, icons, img, up, collName, sizesOf, priceText, minPrice } from './ui.mjs';
@@ -119,7 +119,7 @@ export function home() {
 
 ${ctaBlock('გინდა სანათი შენი ინტერიერისთვის?', 'გამოგვიგზავნე ოთახის ფოტო — შევარჩევთ მოდელს, ზომასა და ფერს. კონსულტაცია უფასოა.')}`;
   return layout({
-    title: `${site.brand} — ${site.tagline} | ნაქსოვი აბაჟური 80 ₾-დან`,
+    title: `${site.brand} — ${site.tagline} | ნაქსოვი აბაჟური ${priceFrom} ${site.currency}-დან`,
     description: site.description, body, active: 'index.html',
     jsonld: [orgLd, { '@context': 'https://schema.org', '@type': 'WebSite', name: site.brand, url: site.url }],
   });
@@ -151,7 +151,7 @@ export function shop() {
 ${ctaBlock('ვერ იპოვე შენი ფერი?', 'ნებისმიერ მოდელს შენს ფერში მოვქსოვთ. მოგვწერე და დაგეხმარებით.')}`;
   return layout({
     title: `სანათები — ${site.brand}`,
-    description: 'ნაქსოვი სანათების კატალოგი: გუმბათი, მაქმანი და საჰაერო ბურთი. 80 ₾ და 90 ₾, ნებისმიერ ფერში.',
+    description: `ნაქსოვი სანათების კატალოგი: ${collNames}. ${priceList}, ნებისმიერ ფერში.`,
     body, active: 'shop.html',
     jsonld: [{ '@context': 'https://schema.org', '@type': 'ItemList', itemListElement: products.map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: p.name, url: `${site.url}/p/${p.slug}.html` })) }],
   });
@@ -263,7 +263,7 @@ export function custom() {
     </div>
   </div>
 </section>`;
-  return layout({ title: `შენი ფერით — ინდივიდუალური შეკვეთა | ${site.brand}`, description: 'შეუკვეთე ნაქსოვი სანათი შენს ფერში: აირჩიე მოდელი, ზომა და ფერები. 80 ₾ და 90 ₾.', body, active: 'custom.html' });
+  return layout({ title: `შენი ფერით — ინდივიდუალური შეკვეთა | ${site.brand}`, description: `შეუკვეთე ნაქსოვი სანათი შენს ფერში: აირჩიე მოდელი, ზომა და ფერები. ${priceList}.`, body, active: 'custom.html' });
 }
 
 /* ═════════════════════════ გალერეა ═════════════════════════ */

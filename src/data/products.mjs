@@ -67,7 +67,7 @@ export const products = [
   },
   {
     slug: 'caramel', name: 'კარამელი', collection: 'dome', color: 'warm',
-    img: 'caramel', gallery: ['collection'], featured: true,
+    img: 'caramel', gallery: [], featured: true,
     badges: [],
     tagline: 'რბილი ყავისფერი, ყველა ინტერიერისთვის',
     text: 'ნეიტრალური კარამელისფერი, რომელიც ერთნაირად კარგად ჯდება ხესთან, თეთრ კედელთან და ბუნებრივ ქსოვილებთან.',
@@ -75,7 +75,7 @@ export const products = [
   },
   {
     slug: 'burgundy', name: 'ბორდო', collection: 'dome', color: 'warm',
-    img: 'burgundy', gallery: ['collection'], featured: true,
+    img: 'burgundy', gallery: [], featured: true,
     badges: [],
     tagline: 'ღვინისფერი აქცენტი',
     text: 'ღრმა ღვინისფერი, რომელიც ინტერიერს ხასიათს აძლევს. განსაკუთრებით ლამაზია კაფესა და სასადილო ოთახში.',
@@ -99,7 +99,7 @@ export const products = [
   },
   {
     slug: 'chocolate', name: 'შოკოლადი', collection: 'dome', color: 'dark',
-    img: 'chocolate', gallery: ['collection'], featured: false,
+    img: 'chocolate', gallery: [], featured: false,
     badges: [],
     tagline: 'მუქი ყავისფერი, კლასიკა',
     text: 'მუქი შოკოლადისფერი, მკვრივი ქსოვა. მშვიდი და დახვეწილი — მუქ ხესთან და ტყავთან განსაკუთრებით კარგად ჯდება.',

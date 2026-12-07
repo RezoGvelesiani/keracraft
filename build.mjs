@@ -22,9 +22,10 @@ emit('terms.html', P.terms());
 emit('404.html', P.notFound());
 products.forEach((p) => emit(`p/${p.slug}.html`, P.product(p)));
 
-const today = new Date().toISOString().slice(0, 10);
+// lastmod შეგნებულად არ იწერება: ყოველ build-ზე დღევანდელი თარიღი ყველა
+// გვერდზე ყალბი სიგნალია და crawler-ი ამ ველს აღარ ენდობა.
 const urls = out.filter((f) => !['404.html', 'cart.html'].includes(f)).map((f) =>
-  `  <url><loc>${site.url}/${f === 'index.html' ? '' : f}</loc><lastmod>${today}</lastmod></url>`).join('\n');
+  `  <url><loc>${site.url}/${f === 'index.html' ? '' : f}</loc></url>`).join('\n');
 emit('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`);
 emit('robots.txt', `User-agent: *\nAllow: /\nSitemap: ${site.url}/sitemap.xml\n`);
 console.log(`✔ აიგო ${out.length} ფაილი (${products.length} სანათი)`);

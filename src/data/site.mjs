@@ -3,6 +3,8 @@
 //  ყველაფერი, რასაც ხშირად შეცვლი, აქაა. შეცვლის შემდეგ: npm run build
 // ═══════════════════════════════════════════════════════════════
 
+import { collections } from './products.mjs';
+
 export const site = {
   brand: 'KeraCraft',
   tagline: 'ხელნაკეთი ნაქსოვი სანათები',
@@ -11,8 +13,9 @@ export const site = {
   // საიტის მისამართი (canonical / sitemap / OG)
   url: 'https://rezogvelesiani.github.io/keracraft',
 
-  description:
-    'ხელით ნაქსოვი სანათები და აბაჟურები — გუმბათი, მაქმანი და საჰაერო ბურთი. ნებისმიერ ფერში, შეკვეთით. დამზადებულია საქართველოში. ფასი 80 ₾-დან.',
+  // აღწერა (SEO, OG, footer) ავტომატურად აიწყობა ფაილის ბოლოს —
+  // კოლექციის დამატებისას ტექსტს ხელით არ ეძებ.
+  description: '',
 
   // ─── ფასები ───────────────────────────────────────────────────
   // ყველა მოდელს აქვს ორი ზომა. ცალკეულ პროდუქტზე შეგიძლია
@@ -54,3 +57,11 @@ export const nav = [
   { href: 'about.html',   label: 'ჩვენ შესახებ' },
   { href: 'faq.html',     label: 'კითხვები' },
 ];
+
+// ─── აიწყობა მონაცემებიდან (ხელით ნუ შეცვლი) ──────────────────
+export const collNames = collections.map((c) => c.name).join(', ');
+export const priceFrom = Math.min(...site.sizes.map((s) => s.price));
+export const priceList = site.sizes.map((s) => `${s.price} ${site.currency}`).join(' და ');
+
+site.description = `ხელით ნაქსოვი სანათები და აბაჟურები — ${collNames}. ნებისმიერ ფერში, `
+  + `შეკვეთით. დამზადებულია საქართველოში. ფასი ${priceFrom} ${site.currency}-დან.`;
